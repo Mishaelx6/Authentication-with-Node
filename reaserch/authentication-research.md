@@ -74,4 +74,3 @@ It solves the **"Laggy Experience"** problem. By separating the **Brain** (Node/
 By researching these seven core authentication pillars, we establish a foundation for building secure, scalable systems. Understanding the trade-offs between **Stateful** and **Stateless** architecture allows us to choose the right tool for the specific security needs of the users, ensuring data integrity across both web and mobile platforms.
 
 ---
-**Built with ❤️ by Mishael Johnson**
