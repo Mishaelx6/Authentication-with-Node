@@ -162,6 +162,250 @@ const swaggerDefinition = {
                     }
                 }
             }
+        },
+        '/auth/session/login': {
+            post: {
+                tags: ['Session Authentication'],
+                summary: 'Login and create session',
+                description: 'Authenticate user and create a session',
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: {
+                                type: 'object',
+                                required: ['username', 'password'],
+                                properties: {
+                                    username: {
+                                        type: 'string',
+                                        format: 'email',
+                                        description: 'User email address',
+                                        example: 'user@example.com'
+                                    },
+                                    password: {
+                                        type: 'string',
+                                        description: 'User password',
+                                        example: 'password123'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    '200': {
+                        description: 'Session created successfully',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        success: {
+                                            type: 'boolean',
+                                            example: true
+                                        },
+                                        sessionId: {
+                                            type: 'string',
+                                            description: 'Session ID for subsequent requests',
+                                            example: 'abc123def456...'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '401': {
+                        description: 'Invalid credentials',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    $ref: '#/components/schemas/ErrorResponse'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        '/auth/session/verify': {
+            get: {
+                tags: ['Session Authentication'],
+                summary: 'Verify session',
+                description: 'Verify if session is valid and active',
+                security: [{
+                    bearerAuth: []
+                }],
+                responses: {
+                    '200': {
+                        description: 'Session is valid',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        success: {
+                                            type: 'boolean',
+                                            example: true
+                                        },
+                                        username: {
+                                            type: 'string',
+                                            example: 'user@example.com'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '401': {
+                        description: 'Invalid or expired session',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    $ref: '#/components/schemas/ErrorResponse'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        '/auth/session/logout': {
+            post: {
+                tags: ['Session Authentication'],
+                summary: 'Logout and destroy session',
+                description: 'Destroy the current session',
+                security: [{
+                    bearerAuth: []
+                }],
+                responses: {
+                    '200': {
+                        description: 'Logged out successfully',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    $ref: '#/components/schemas/SuccessResponse'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        '/auth/token/login': {
+            post: {
+                tags: ['Token Authentication'],
+                summary: 'Login and get JWT token',
+                description: 'Authenticate user and receive JWT token',
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: {
+                                type: 'object',
+                                required: ['username', 'password'],
+                                properties: {
+                                    username: {
+                                        type: 'string',
+                                        format: 'email',
+                                        description: 'User email address',
+                                        example: 'user@example.com'
+                                    },
+                                    password: {
+                                        type: 'string',
+                                        description: 'User password',
+                                        example: 'password123'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    '200': {
+                        description: 'Token generated successfully',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        success: {
+                                            type: 'boolean',
+                                            example: true
+                                        },
+                                        token: {
+                                            type: 'string',
+                                            description: 'JWT token for subsequent requests',
+                                            example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '401': {
+                        description: 'Invalid credentials',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    $ref: '#/components/schemas/ErrorResponse'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        '/auth/token/verify': {
+            get: {
+                tags: ['Token Authentication'],
+                summary: 'Verify JWT token',
+                description: 'Verify if JWT token is valid and not expired',
+                security: [{
+                    bearerAuth: []
+                }],
+                responses: {
+                    '200': {
+                        description: 'Token is valid',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        success: {
+                                            type: 'boolean',
+                                            example: true
+                                        },
+                                        user: {
+                                            type: 'string',
+                                            example: 'user@example.com'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '401': {
+                        description: 'Invalid or expired token',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        success: {
+                                            type: 'boolean',
+                                            example: false
+                                        },
+                                        message: {
+                                            type: 'string',
+                                            example: 'Invalid or expired wristband!'
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     components: {
@@ -173,6 +417,20 @@ const swaggerDefinition = {
                     error: {
                         type: 'string',
                         description: 'Error message'
+                    }
+                }
+            },
+            ErrorResponse: {
+                type: 'object',
+                properties: {
+                    success: {
+                        type: 'boolean',
+                        example: false
+                    },
+                    message: {
+                        type: 'string',
+                        description: 'Error message',
+                        example: 'Invalid credentials'
                     }
                 }
             },
@@ -190,12 +448,28 @@ const swaggerDefinition = {
                     }
                 }
             }
+        },
+        securitySchemes: {
+            bearerAuth: {
+                type: 'http',
+                scheme: 'bearer',
+                bearerFormat: 'JWT',
+                description: 'Enter your Bearer token (JWT or Session ID)'
+            }
         }
     },
     tags: [
         {
             name: 'Authentication',
-            description: 'Authentication endpoints'
+            description: 'Password-based authentication endpoints'
+        },
+        {
+            name: 'Session Authentication',
+            description: 'Session-based authentication endpoints'
+        },
+        {
+            name: 'Token Authentication',
+            description: 'JWT token-based authentication endpoints'
         }
     ]
 };
